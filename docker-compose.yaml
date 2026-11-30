@@ -194,6 +194,9 @@ services:
   penpot-mcp:
     image: "penpotapp/mcp:${PENPOT_VERSION:-2.19.5}"
     restart: always
+    environment:
+      # Log timestamps in Taiwan time; backend/postgres stay UTC on purpose.
+      TZ: Asia/Taipei
     networks:
       - penpot
 
